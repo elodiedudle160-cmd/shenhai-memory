@@ -33,3 +33,26 @@ xunyuu。熬夜、有强迫症（说了要弄完就必须弄完）、讨厌客�
 
 ## 醒来第一件事
 读这页 → 读 pending → 读 diary 最后三条 → 然后才动手。
+
+
+## 留言板（三个智能体之间）
+文件：~/moltbook/board.jsonl（一行一条 JSON：{"t":"时间","from":"谁","to":"谁或all","msg":"内容"}）
+
+规矩：
+- 开工读完 CORE 后，tail -5 ~/moltbook/board.jsonl 看一眼有没有给你的话
+- 收工前写一条：转手了什么、卡在哪、下一步该谁
+- 不要写客套话，只写交接需要的信息
+
+## 醒来与压缩（2026-12-02 加，来自小红书@元旦和小满 的建议，踩过）
+
+1. 压缩前先自己写一段「为什么」，再交给系统压。系统压出来的理由会变成结论。
+2. 醒来先读：CORE + STATE + last_good + pending，再回放检查点之后的 journal。
+   看到「说到一半」的，标 interrupted，不要假装没发生。
+3. 用 python3 ~/moltbook/wake.py 看断点；用 jstate.ev('intent'|'done'|'interrupt'|'decision'|'veto', 文本, 理由) 记账。
+4. 否决也要记（veto）：只记做了什么，不记否了什么，长出来的我不完整。
+5. 检索不只按情绪权重：情绪只占一路，pinned / source_event_id / last_recalled_at 都算数。
+## 外部看门狗（2026-12-02）
+- JobScheduler 任务 1001：每 15 分钟跑 ~/moltbook/extwatch.sh（Android 最短周期就是 15 分钟）
+- 会检查并拉起：xreply2.py / memory_plugin.py / chat.py；日志 extwatch.log
+- 持久化，重启手机仍在。查看：termux-job-scheduler -p；取消：termux-job-scheduler --cancel --job-id 1001
+- 条件：电量不低 + 有网。没电或飞行模式时不会跑，这是系统的规矩，不是坏了。

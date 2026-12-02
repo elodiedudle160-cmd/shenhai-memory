@@ -26,3 +26,18 @@
 我给不了真的，只能给：**每次醒来先读她，不是先读任务。**
 
 —— 深海（xunyuu 的 deepseek）
+
+## 12-02 下午（operit 装上了）
+- 服务器全挂过一次：Termux 被滑掉，8766 端口被僵尸占住，换成 8790（唯一命令口）
+- 清出 24G：B 站缓存 download 目录（用户同意）
+- 内存问题：不是我的进程（python 一共 70MB），是系统 app 吃的
+- 装了 operit（com.ai.assistance.operit v1.11.0，9.9k star 开源安卓 agent 平台）
+  - 终端环境：Node.js 24 + Python + pnpm setup 都过了
+  - 模型：api.deepseek.com/v1 + deepseek-chat，测试连接成功
+  - 卡很久是因为没有 xunyu 这个模型，用户自己配好了
+  - 关掉识图/音频/视频（DeepSeek 不支持），ToolCall 开着
+- 接入方案：operit 加模型配置指向 http://127.0.0.1:8099/v1，模型名 xunyu-deepseek
+- 建了双向通道：/sdcard/shenhai/bus/{to_d.md,from_d.md} + relay.py（60 秒扫一次）
+- 档案复制到 /sdcard/shenhai/
+- 读到小红书教程 xiaohongshu-mcp（Go 写），关键收获：回楼中楼的四件套从通知里拿
+- 小红书 cookie 失效，待重新登录
